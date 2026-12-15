@@ -1,0 +1,28 @@
+start: declaration* value
+
+declaration: "var" NAME value
+
+?value: NUMBER       -> number
+      | array
+      | dictionary
+      | expression
+
+array: "{" (value ".")* "}"
+
+dictionary: "([" [pair ("," pair)*] "])"
+pair: NAME ":" value
+
+expression: "^(" OP operand operand ")"
+
+?operand: value
+        | NAME       -> constant
+
+OP: "+" | "-" | "concat"
+
+NUMBER: /\d+/
+NAME: /[_A-Z][_a-zA-Z0-9]*/
+COMMENT: /=begin[\s\S]*?=cut/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
