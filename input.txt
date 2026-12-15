@@ -1,0 +1,22 @@
+=begin
+Конфигурация сервера
+=cut
+
+var BaseRAM 16
+var TotalStorage 1024
+var ReservedStorage 256
+var SystemPorts { 22. 80. }
+var SecurePorts { 443. }
+
+([
+    Server : ([
+        CPU : 8,
+        RAM : ^(+ BaseRAM 16),
+        Storage : ^(- TotalStorage ReservedStorage)
+    ]),
+    Ports : ^(concat SystemPorts SecurePorts),
+    Disks : {
+        ([ Id : 1, Capacity : 512 ]).
+        ([ Id : 2, Capacity : 512 ]).
+    }
+])
